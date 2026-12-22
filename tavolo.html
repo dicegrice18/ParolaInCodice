@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tavolo · Parola in Codice</title>
+<meta name="theme-color" content="#17302f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Parola in Codice">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="table">
+<header class="bar">
+  <div class="score red"><b id="left-red"></b><span>Rossi<i id="seat-red"></i></span></div>
+  <div class="status">
+    <p id="status" aria-live="polite"></p>
+    <p id="clue"></p>
+  </div>
+  <time id="timer"></time>
+  <button id="menu-btn" class="quiet">Menu</button>
+  <div class="score blue"><span>Blu<i id="seat-blue"></i></span><b id="left-blue"></b></div>
+</header>
+<main id="board" class="board"></main>
+<p id="toast" role="status"></p>
+
+<dialog id="menu">
+  <div class="join">
+    <a id="qr" target="_blank" rel="noopener" aria-label="Apri la pagina dei capi"></a>
+    <div>
+      <h2>Capi, collegatevi</h2>
+      <p>Inquadrate il codice con il telefono, oppure aprite la pagina “Sono un capo” e scrivete:</p>
+      <p id="code" class="code"></p>
+      <p id="net" class="net"></p>
+    </div>
+  </div>
+  <ul class="seats">
+    <li><span class="dot red"></span><span id="seat-text-red"></span><button data-free="red" class="quiet">Libera</button></li>
+    <li><span class="dot blue"></span><span id="seat-text-blue"></span><button data-free="blue" class="quiet">Libera</button></li>
+  </ul>
+  <label class="row">Durata del turno
+    <select id="minutes"><option value="1">1 minuto</option><option value="2">2 minuti</option><option value="3">3 minuti</option><option value="4">4 minuti</option><option value="5">5 minuti</option></select>
+  </label>
+  <div class="actions">
+    <button id="new-words">Cambia parole</button>
+    <button id="pause">Pausa</button>
+    <button id="new-game">Nuova partita</button>
+    <button id="new-room" class="quiet">Nuova stanza</button>
+    <button id="close-menu" class="primary" autofocus>Vai al tavolo</button>
+  </div>
+</dialog>
+<script src="vendor/mqtt.min.js"></script>
+<script type="module" src="js/table.js"></script>
+</body>
+</html>

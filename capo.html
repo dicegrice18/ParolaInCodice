@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capo · Parola in Codice</title>
+<meta name="theme-color" content="#17302f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Parola in Codice">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="boss">
+<section id="join" class="join-form">
+  <h1>Sono un capo</h1>
+  <form id="join-form">
+    <label for="code-input">Codice mostrato sul tavolo</label>
+    <input id="code-input" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" required>
+    <button class="primary">Entra</button>
+  </form>
+</section>
+
+<section id="room" hidden>
+  <header class="bar">
+    <div><p id="status" aria-live="polite"></p><p id="substatus"></p></div>
+    <time id="timer"></time>
+  </header>
+  <p id="offline" hidden></p>
+
+  <div id="roles" hidden>
+    <h2>Che squadra guidi?</h2>
+    <button data-role="red" class="red">Capo dei rossi</button>
+    <button data-role="blue" class="blue">Capo dei blu</button>
+    <button data-role="both">Un solo telefono per entrambi i capi</button>
+  </div>
+
+  <div id="play" hidden>
+    <div id="key-wrap">
+      <div id="key" class="board"></div>
+      <div class="legend">
+        <span class="k red"></span><b id="left-red"></b><span class="k blue"></span><b id="left-blue"></b>
+        <button id="hide" class="quiet">Nascondi chiave</button>
+      </div>
+    </div>
+
+    <form id="clue-form" hidden>
+      <label for="word">Indizio <small>(facoltativo se lo dici a voce)</small></label>
+      <input id="word" autocomplete="off" spellcheck="false" maxlength="30">
+      <p id="clue-msg" aria-live="polite"></p>
+      <fieldset id="nums"><legend>Quante parole?</legend></fieldset>
+      <button class="primary">Dai l’indizio</button>
+    </form>
+
+    <div class="actions">
+      <button id="draw" class="primary">Estrai la chiave</button>
+      <button id="start" class="primary">Inizia la partita</button>
+      <button id="pass" class="primary">Passa il turno</button>
+      <button id="invalid">Indizio non valido</button>
+      <button id="new-game" class="primary">Nuova partita</button>
+      <button id="pause" class="quiet">Pausa</button>
+      <button id="leave" class="quiet">Lascia il posto</button>
+    </div>
+  </div>
+</section>
+<p id="toast" role="status"></p>
+<script src="vendor/mqtt.min.js"></script>
+<script type="module" src="js/boss.js"></script>
+</body>
+</html>
