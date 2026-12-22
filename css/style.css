@@ -31,8 +31,8 @@ button {
 button.primary { background: var(--gold); border-color: var(--gold); color: var(--ink); }
 button.quiet { background: transparent; }
 button:disabled { opacity: .45; cursor: default; }
-button.red { background: var(--red); border-color: var(--red); }
-button.blue { background: var(--blue); border-color: var(--blue); }
+button.red:not(.card) { background: var(--red); border-color: var(--red); }
+button.blue:not(.card) { background: var(--blue); border-color: var(--blue); }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 input, select { min-height: 48px; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--black); }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
@@ -49,22 +49,32 @@ details { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem
 summary { cursor: pointer; font-weight: 600; font-size: 1.3rem; padding: .4rem 0; }
 li { margin: .5rem 0; }
 
-/* Carte */
+.credits { margin-top: 2.5rem; color: var(--soft); font-size: 1rem; }
+.credits a { color: inherit; }
+
+/* Carte: disegno sopra, parola nella fascia sotto */
 .board { display: grid; grid-template: repeat(5, 1fr) / repeat(5, minmax(0, 1fr)); container-type: inline-size; }
 .card {
-  position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0 4%;
-  border: 0; border-radius: 8px; background: var(--paper); color: var(--ink); overflow: hidden;
-  font-weight: 700; line-height: 1;
+  --tone: #fffaf0; --panel: var(--paper); --on: var(--ink);
+  position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; padding: 0;
+  border: 0; border-radius: 8px; background: var(--panel); color: var(--on); overflow: hidden; font-weight: 700; line-height: 1;
 }
-.card span { font-size: calc(3.9cqw * var(--fit)); white-space: nowrap; }
+.card img { grid-row: 1; width: 100%; height: 100%; min-height: 0; padding: 2.5% 4% 1.5%; object-fit: contain; pointer-events: none; }
+.card span { grid-row: 2; display: grid; place-items: center; height: 3.9cqw; background: var(--tone); font-size: calc(3cqw * var(--fit)); white-space: nowrap; text-align: center; }
 .card:disabled { opacity: 1; }
-.card.open, .peek { color: #fff; }
-.open.red, .peek.red { background: var(--red); }
-.open.blue, .peek.blue { background: var(--blue); }
-.open.neutral, .peek.neutral { background: var(--paper-2); color: var(--ink); }
-.open.assassin, .peek.assassin { background: var(--black); box-shadow: inset 0 0 0 3px var(--paper); }
+.card.red { --tone: var(--red); --panel: var(--red); --on: #fff; }
+.card.blue { --tone: var(--blue); --panel: var(--blue); --on: #fff; }
+.card.neutral { --tone: #c3b28f; --panel: #e9dfc8; }
+.card.assassin { --tone: var(--black); --panel: #8b9391; --on: #fff; box-shadow: 0 0 0 3px var(--paper); }
+/* Carta scoperta: la copre l'agente, a tinta piena */
+.card.open { --panel: var(--tone); }
+.card.open img { padding: 3% 0 0; object-position: bottom; }
+.card.open span { background: #0a0f0f59; }
 /* Forme oltre al colore, per chi distingue male rosso e blu */
-.card.red::before, .card.blue::before, .card.assassin::before { position: absolute; top: 7%; left: 5%; font-size: 1.9cqw; line-height: 1; }
+.card.red::before, .card.blue::before, .card.assassin::before {
+  position: absolute; top: 5%; left: 4%; display: grid; place-items: center; width: 2.6cqw; height: 2.6cqw;
+  border-radius: 3px; background: var(--tone); font-size: 1.6cqw; line-height: 1;
+}
 .card.red::before, .k.red::before { content: '◆'; }
 .card.blue::before, .k.blue::before { content: '●'; }
 .card.assassin::before { content: '✕'; }
@@ -86,10 +96,10 @@ li { margin: .5rem 0; }
 .table #timer { font-size: 3.4rem; min-width: 6.5rem; text-align: right; }
 .table .bar .quiet { border-color: #ffffff80; }
 .table .board { gap: clamp(6px, 1.1vw, 14px); padding: clamp(8px, 1.4vw, 18px); padding-bottom: calc(clamp(8px, 1.4vw, 18px) + env(safe-area-inset-bottom)); min-height: 0; }
-.table .card:not(.open):not(.peek) { box-shadow: 0 2px 0 var(--paper-2); }
+.table .card:not(.open):not(.peek) { box-shadow: 0 3px 0 #b7a988; }
 .table .card:enabled:active { transform: translateY(2px); box-shadow: none; }
-.table .peek { opacity: .5; }
-.table .open { animation: turn .35s ease-out; }
+.table .peek { opacity: .6; }
+.table .turning { animation: turn .35s ease-out; }
 @keyframes turn { from { transform: rotateY(80deg); } }
 @media (orientation: portrait) {
   .table .bar { grid-template-columns: auto 1fr auto auto; }
@@ -97,7 +107,6 @@ li { margin: .5rem 0; }
   .table #timer { grid-row: 2; grid-column: 3 / 5; }
   .table .score.blue { grid-column: 4; grid-row: 1; }
   .table #menu-btn { grid-column: 3; grid-row: 1; }
-  .card span { font-size: calc(4cqw * var(--fit)); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
@@ -132,7 +141,20 @@ dialog.ask { width: min(26rem, calc(100vw - 2rem)); }
 .table #toast { top: calc(.8rem + env(safe-area-inset-top)); bottom: auto; }
 
 /* Telefono */
-.boss section { max-width: 34rem; margin: auto; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+.boss[data-team=red] { background: #4a1a14; --felt-2: #6a2b22; --line: #a3594d; --soft: #e6c2b8; }
+.boss[data-team=blue] { background: #14294a; --felt-2: #23406b; --line: #4f76ab; --soft: #bfd0e6; }
+/* In basso; mentre si scrive l'indizio scorre con la pagina, per non coprire i pulsanti */
+#play:has(#clue-form:not([hidden])) #team { position: static; }
+#team {
+  position: sticky; bottom: 0; margin-top: auto !important; z-index: 2; display: flex; align-items: flex-end; gap: 1rem; height: 5.6rem; margin: 0 -.6rem;
+  padding: 0 1rem env(safe-area-inset-bottom); background: var(--red); border-top: 3px solid var(--paper); box-sizing: content-box;
+}
+[data-team=blue] #team { background: var(--blue); }
+#team img { height: 100%; }
+#team div { align-self: center; display: grid; line-height: 1.15; }
+#team strong { font-size: 1.7rem; }
+.boss section { max-width: 34rem; margin: auto; }
+#room { display: flex; flex-direction: column; min-height: 100dvh; }
 .join-form { padding: 20vh 1.5rem 0; }
 .join-form form { display: grid; gap: .8rem; margin-top: 2rem; }
 #code-input { font-size: 2.4rem; font-weight: 700; letter-spacing: .2em; text-align: center; text-transform: uppercase; }
@@ -145,12 +167,15 @@ dialog.ask { width: min(26rem, calc(100vw - 2rem)); }
 .boss #timer { font-size: 2.6rem; }
 #offline { padding: .6rem 1rem; background: var(--gold); color: var(--ink); font-weight: 600; }
 #roles { display: grid; gap: .8rem; padding: 2rem 1rem; }
-#roles button { min-height: 4.2rem; font-size: 1.4rem; }
-#play { display: grid; gap: 1rem; padding: .6rem; }
-.boss .board { gap: 4px; grid-template-rows: repeat(5, 3.5rem); }
-.boss .card { border-radius: 5px; padding: 0 2px; }
-.boss .card span { font-size: calc(4.3cqw * var(--fit)); }
-.boss .card::before { font-size: 2.6cqw; }
+#roles button { display: flex; align-items: center; gap: 1rem; min-height: 5.6rem; padding: 0 1rem; font-size: 1.5rem; text-align: left; line-height: 1.15; overflow: hidden; }
+#roles img { align-self: flex-end; width: 7rem; }
+#roles small { display: block; font-size: 1.05rem; font-weight: 500; }
+#play { flex: 1; display: flex; flex-direction: column; gap: 1rem; padding: .6rem .6rem 0; }
+.boss .board { gap: 4px; grid-template-rows: repeat(5, 4.3rem); }
+.boss .card { border-radius: 5px; }
+
+.boss .card span { height: 5.6cqw; font-size: calc(4.1cqw * var(--fit)); }
+.boss .card::before { top: 0; left: 0; width: 4cqw; height: 4cqw; font-size: 2.4cqw; border-radius: 0 0 4px 0; }
 .boss .done { opacity: .28; }
 .boss .done span { text-decoration: line-through; }
 .boss .card:enabled { outline: 2px solid #ffffff90; outline-offset: -2px; }

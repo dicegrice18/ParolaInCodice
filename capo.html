@@ -32,9 +32,9 @@
 
   <div id="roles" hidden>
     <h2>Che squadra guidi?</h2>
-    <button data-role="red" class="red">Capo dei rossi</button>
-    <button data-role="blue" class="blue">Capo dei blu</button>
-    <button data-role="both">Un solo telefono per entrambi i capi</button>
+    <button data-role="red" class="red"><img src="img/capo-red.svg" alt=""><span>Capo dei rossi<small></small></span></button>
+    <button data-role="blue" class="blue"><img src="img/capo-blue.svg" alt=""><span>Capo dei blu<small></small></span></button>
+    <button data-role="both"><span>Un solo telefono per entrambi i capi<small></small></span></button>
   </div>
 
   <div id="play" hidden>
@@ -63,6 +63,11 @@
       <button id="pause" class="quiet">Pausa</button>
       <button id="leave" class="quiet">Lascia il posto</button>
     </div>
+
+    <aside id="team" hidden>
+      <img id="team-img" alt="">
+      <div><strong id="team-name"></strong><span id="team-role"></span></div>
+    </aside>
   </div>
 </section>
 <p id="toast" role="status"></p>

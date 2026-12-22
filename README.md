@@ -43,4 +43,13 @@ npm start
 npm test
 ```
 
+## Disegni
+
+Ogni parola ha un disegno in `img/parole/`, con lo stesso nome in minuscolo e senza accenti (`CAFFÈ` → `caffe.svg`).
+Una parola senza file viene mostrata senza disegno.
+
+- [OpenMoji](https://openmoji.org), licenza [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): ritagliati.
+- [game-icons.net](https://game-icons.net) (Lorc, Delapouite e altri autori), licenza [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): ricolorati e con contorno.
+- I personaggi in `img/` sono originali.
+
 Librerie incluse: [MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT), font Barlow Condensed (OFL).

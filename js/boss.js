@@ -1,6 +1,6 @@
 import { clueProblem, UNLIMITED, other } from './game.js';
 import { openRoom, randomId, cleanCode, CODE_LENGTH } from './net.js';
-import { $, NAMES, formatTime, clueText, wordSize, toast, ask, el, keepAwake } from './ui.js';
+import { $, NAMES, formatTime, clueText, makeCard, toast, ask, el, keepAwake } from './ui.js';
 
 const me = localStorage.getItem('pic-me') ?? randomId();
 localStorage.setItem('pic-me', me);
@@ -103,13 +103,15 @@ function render() {
   const both = holds('red') && holds('blue');
   const myTeam = both ? s.turn : holds('red') ? 'red' : 'blue';
   const myTurn = running() && holds(s.turn);
+  document.body.dataset.team = !seated || both ? '' : myTeam;
   document.body.dataset.turn = !seated ? '' : s.phase === 'over' ? s.winner : s.turn ?? s.first ?? '';
 
   $('roles').hidden = seated;
   $('play').hidden = !seated;
   for (const b of document.querySelectorAll('[data-role]')) {
     const teams = b.dataset.role === 'both' ? ['red', 'blue'] : [b.dataset.role];
-    b.disabled = teams.some((t) => s.seats[t]);
+    b.disabled = teams.some((t) => s.seats[t] && !s.away?.[t]);
+    b.querySelector('small').textContent = b.disabled ? 'Posto occupato' : teams.some((t) => s.seats[t]) ? 'Capo scollegato: puoi prendere il suo posto' : '';
   }
   $('status').textContent = title(seated, myTurn, both);
   $('substatus').textContent = subtitle(seated, myTurn);
@@ -119,10 +121,9 @@ function render() {
   if (s.key) {
     $('key').classList.toggle('covered', hidden);
     $('key').replaceChildren(...s.words.map((word, i) => {
-      const c = el('button', `card ${hidden ? '' : `peek ${s.key[i]}`}`);
+      const c = makeCard(word);
+      if (!hidden) c.classList.add('peek', s.key[i]);
       if (s.revealed[i]) c.classList.add('done');
-      c.append(el('span', '', word));
-      c.style.setProperty('--fit', wordSize(word));
       const canReveal = myTurn && s.phase === 'guess';
       const canBonus = myTurn && s.phase === 'clue' && s.penalty && s.key[i] === s.turn;
       c.disabled = s.paused || s.revealed[i] || !(canReveal || canBonus);
@@ -141,6 +142,13 @@ function render() {
   }
   $('clue-form').hidden = !(myTurn && s.phase === 'clue' && !s.paused);
   checkWord();
+
+  $('team').hidden = both;
+  if (!both) {
+    $('team-img').src = `img/capo-${myTeam}.svg`;
+    $('team-name').textContent = myTeam === 'red' ? 'Squadra rossa' : 'Squadra blu';
+    $('team-role').textContent = `Sei il capo dei ${NAMES[myTeam]}`;
+  }
 
   const ready = s.seats.red && s.seats.blue;
   $('draw').hidden = s.phase !== 'lobby';

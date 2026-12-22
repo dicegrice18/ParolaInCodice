@@ -1,11 +1,13 @@
 import * as G from './game.js';
 import { WORDS } from './words.js';
 import { openRoom, randomCode, isLocal } from './net.js';
-import { $, NAMES, el, formatTime, clueText, wordSize, toast, ask, keepAwake } from './ui.js';
+import { $, NAMES, formatTime, clueText, makeCard, toast, ask, keepAwake } from './ui.js';
 import qrcode from '../vendor/qrcode.mjs';
 
 const STORE = 'pic-table';
 const HEARTBEAT = 3000;
+const SILENCE = 15000; // un capo che tace da tanto è considerato scollegato
+const AGENTS = { red: 'img/capo-red.svg', blue: 'img/capo-blue.svg', neutral: 'img/passante.svg', assassin: 'img/assassino.svg' };
 const params = new URLSearchParams(location.search);
 const testTurnMs = isLocal ? Number(params.get('turnms')) : 0; // solo per i test in locale
 
@@ -15,7 +17,10 @@ let seq = Date.now(); // cresce sempre, anche dopo un ricaricamento
 let acks = [];
 let online = false;
 let shownEvent = state.event?.n ?? 0;
-const lastSeen = {};
+// Dopo un ricaricamento diamo ai capi già seduti il tempo di farsi risentire.
+const lastSeen = Object.fromEntries(Object.values(state.seats).filter(Boolean).map((id) => [id, Date.now()]));
+const away = (team) => state.seats[team] !== null && Date.now() - (lastSeen[state.seats[team]] ?? 0) > SILENCE;
+let shownOpen = new Set(state.revealed.flatMap((r, i) => (r ? [i] : [])));
 
 function fresh() {
   const d = G.dealWords(WORDS);
@@ -31,7 +36,7 @@ function save() {
 function broadcast() {
   const now = Date.now();
   const { endsAt, pausedLeft, ...rest } = state;
-  room?.send({ seq: ++seq, acks, ...rest, paused: G.isPaused(state), remaining: G.remaining(state, now) });
+  room?.send({ seq: ++seq, acks, ...rest, away: { red: away('red'), blue: away('blue') }, paused: G.isPaused(state), remaining: G.remaining(state, now) });
 }
 
 function changed() {
@@ -49,6 +54,10 @@ function run(cmd) {
     const { seats, turnMs, gameNo, event } = state;
     state = { ...G.newGame({ words: d.words, turnMs, seats, gameNo: gameNo + 1 }), event };
     return null;
+  }
+  if (cmd.type === 'sit') {
+    // Il posto di un capo scollegato può essere preso da un altro telefono.
+    for (const t of ['red', 'blue']) if ((cmd.role === t || cmd.role === 'both') && away(t)) state.seats[t] = null;
   }
   G.tick(state, Date.now());
   return G.apply(state, cmd, Date.now());
@@ -101,7 +110,7 @@ function renderJoin() {
 function renderSeats() {
   for (const t of ['red', 'blue']) {
     const id = state.seats[t];
-    const live = id && Date.now() - (lastSeen[id] ?? 0) < 15000;
+    const live = id && !away(t);
     $(`seat-${t}`).textContent = !id ? 'manca il capo' : live ? '' : 'capo scollegato';
     $(`seat-text-${t}`).textContent = `Capo dei ${NAMES[t]}: ${!id ? 'in attesa' : live ? 'collegato' : 'scollegato'}`;
     document.querySelector(`[data-free=${t}]`).hidden = !id;
@@ -132,15 +141,17 @@ function render() {
   for (const t of ['red', 'blue']) $(`left-${t}`).textContent = G.left(s, t) ?? '–';
 
   $('board').replaceChildren(...s.words.map((word, i) => {
-    const card = el('button', 'card');
-    card.append(el('span', '', word));
-    card.style.setProperty('--fit', wordSize(word));
-    if (s.revealed[i]) card.classList.add('open', s.key[i]);
+    const card = makeCard(word, s.revealed[i] ? AGENTS[s.key[i]] : undefined);
+    if (s.revealed[i]) {
+      card.classList.add('open', s.key[i]);
+      if (!shownOpen.has(i)) card.classList.add('turning');
+    }
     else if (s.phase === 'over') card.classList.add('peek', s.key[i]);
     card.disabled = s.revealed[i] || s.phase !== 'guess' || G.isPaused(s);
     card.onclick = () => touch(i);
     return card;
   }));
+  shownOpen = new Set(s.revealed.flatMap((r, i) => (r ? [i] : [])));
 
   const lobby = s.phase === 'lobby';
   $('new-words').hidden = !lobby;
@@ -169,7 +180,7 @@ function announce() {
   if (e.type === 'pass') toast(`I ${NAMES[e.team]} passano il turno`);
   if (e.type === 'invalid') toast(`Indizio dei ${NAMES[e.team]} non valido`);
   if (e.type === 'bonus') toast(`Penalità: scoperta ${e.word}`);
-  if (e.type === 'reveal') toast(`${e.word}: ${{ red: 'agente rosso', blue: 'agente blu', neutral: 'ignaro passante', assassin: 'assassino!' }[e.kind]}`);
+  if (e.type === 'reveal' && state.phase !== 'over') toast(`${e.word}: ${{ red: 'agente rosso', blue: 'agente blu', neutral: 'ignaro passante', assassin: 'assassino!' }[e.kind]}`);
 }
 
 async function touch(i) {
