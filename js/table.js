@@ -7,7 +7,6 @@ import qrcode from '../vendor/qrcode.mjs';
 const STORE = 'pic-table';
 const HEARTBEAT = 3000;
 const SILENCE = 15000; // un capo che tace da tanto è considerato scollegato
-const AGENTS = { red: 'img/capo-red.svg', blue: 'img/capo-blue.svg', neutral: 'img/passante.svg', assassin: 'img/assassino.svg' };
 const params = new URLSearchParams(location.search);
 const testTurnMs = isLocal ? Number(params.get('turnms')) : 0; // solo per i test in locale
 
@@ -141,7 +140,7 @@ function render() {
   for (const t of ['red', 'blue']) $(`left-${t}`).textContent = G.left(s, t) ?? '–';
 
   $('board').replaceChildren(...s.words.map((word, i) => {
-    const card = makeCard(word, s.revealed[i] ? AGENTS[s.key[i]] : undefined);
+    const card = makeCard(word);
     if (s.revealed[i]) {
       card.classList.add('open', s.key[i]);
       if (!shownOpen.has(i)) card.classList.add('turning');

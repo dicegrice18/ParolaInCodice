@@ -20,20 +20,9 @@ export function clueText(clue) {
   return clue.word ? `${clue.word}: ${n}` : `Indizio a voce: ${n}`;
 }
 
-/** Nome del file del disegno: CAFFÈ → img/parole/caffe.svg */
-export const pictureOf = (w) =>
-  `img/parole/${w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()}.svg`;
-
-/** Carta con disegno e parola. `src` sostituisce il disegno (agenti sulle carte scoperte). */
-export function makeCard(word, src = pictureOf(word)) {
+export function makeCard(word) {
   const card = el('button', 'card');
-  const img = el('img');
-  img.alt = '';
-  img.decoding = 'sync';
-  img.draggable = false;
-  img.onerror = () => img.remove(); // parola aggiunta senza disegno
-  img.src = src;
-  card.append(img, el('span', '', word));
+  card.append(el('span', '', word));
   card.style.setProperty('--fit', wordSize(word));
   return card;
 }
