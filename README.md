@@ -21,6 +21,13 @@ L'iPad deve restare acceso sulla pagina: è lui l'arbitro della partita. Se la p
 In *Settings → Pages* scegliere *Deploy from a branch*, ramo `main`, cartella `/ (root)`.
 Con il piano gratuito di GitHub il repository deve essere pubblico.
 
+Prima di ogni pubblicazione, dopo aver modificato pagine, stili o script, aggiornare la versione dei file
+(evita che i browser mescolino file nuovi e vecchi; `npm test` segnala se manca):
+
+```bash
+npm run stamp
+```
+
 ## Come funziona
 
 Pagine statiche, senza compilazione né server propri. Tavolo e telefoni si scambiano messaggi tramite relay MQTT

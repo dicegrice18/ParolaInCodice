@@ -1,8 +1,8 @@
-import * as G from './game.js';
-import { WORDS } from './words.js';
-import { openRoom, randomCode, isLocal } from './net.js';
-import { $, NAMES, formatTime, clueText, makeCard, toast, ask, keepAwake } from './ui.js';
-import qrcode from '../vendor/qrcode.mjs';
+import * as G from './game.js?v=ea28760c';
+import { WORDS } from './words.js?v=ea28760c';
+import { openRoom, randomCode, isLocal } from './net.js?v=ea28760c';
+import { $, NAMES, formatTime, clueText, makeCard, toast, ask, keepAwake } from './ui.js?v=ea28760c';
+import qrcode from '../vendor/qrcode.mjs?v=ea28760c';
 
 const STORE = 'pic-table';
 const HEARTBEAT = 3000;

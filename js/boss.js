@@ -1,6 +1,6 @@
-import { clueProblem, UNLIMITED, other } from './game.js';
-import { openRoom, randomId, cleanCode, CODE_LENGTH } from './net.js';
-import { $, NAMES, formatTime, clueText, makeCard, toast, ask, el, keepAwake } from './ui.js';
+import { clueProblem, UNLIMITED, other } from './game.js?v=ea28760c';
+import { openRoom, randomId, cleanCode, CODE_LENGTH } from './net.js?v=ea28760c';
+import { $, NAMES, formatTime, clueText, makeCard, toast, ask, el, keepAwake } from './ui.js?v=ea28760c';
 
 const me = localStorage.getItem('pic-me') ?? randomId();
 localStorage.setItem('pic-me', me);
@@ -145,7 +145,7 @@ function render() {
 
   $('team').hidden = both;
   if (!both) {
-    $('team-img').src = `img/capo-${myTeam}.svg`;
+    $('team-img').src = `img/capo-${myTeam}.svg?v=ea28760c`;
     $('team-name').textContent = myTeam === 'red' ? 'Squadra rossa' : 'Squadra blu';
     $('team-role').textContent = `Sei il capo dei ${NAMES[myTeam]}`;
   }
