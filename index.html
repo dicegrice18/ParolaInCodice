@@ -14,13 +14,29 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="home">
+<header class="hero">
+  <h1 aria-label="Parola in Codice"><span class="red">Parola</span> <span class="black">in</span> <span class="blue">Codice</span></h1>
+  <div class="cast" aria-hidden="true">
+    <img class="killer" src="img/assassino.svg" alt="">
+    <img class="left" src="img/capo-red.svg" alt="">
+    <img class="right" src="img/capo-blue.svg" alt="">
+  </div>
+</header>
 <main>
-  <h1>Parola in Codice</h1>
-  <p class="lead">Due squadre, venticinque parole, un assassino. Servono un tablet al centro del tavolo e i telefoni dei capi.</p>
+  <p class="lead">Due squadre, venticinque parole, un assassino.</p>
   <nav class="choices">
-    <a class="choice" href="tavolo.html"><strong>Apri il tavolo</strong><span>Sull’iPad, visibile a tutti</span></a>
-    <a class="choice" href="capo.html"><strong>Sono un capo</strong><span>Sul telefono, da tenere nascosto</span></a>
+    <a class="choice" href="tavolo.html"><img src="img/tavolo.svg" alt=""><span><strong>Apri il tavolo</strong>Sull’iPad, visibile a tutti</span></a>
+    <a class="choice" href="capo.html"><img src="img/telefono.svg" alt=""><span><strong>Sono un capo</strong>Sul telefono, da tenere nascosto</span></a>
   </nav>
+
+  <h2>Chi si nasconde dietro le parole</h2>
+  <ul class="who">
+    <li class="red"><img src="img/capo-red.svg" alt=""><strong>Agenti rossi</strong><span>Li cerca la squadra rossa</span></li>
+    <li class="blue"><img src="img/capo-blue.svg" alt=""><strong>Agenti blu</strong><span>Li cerca la squadra blu</span></li>
+    <li class="neutral"><img src="img/passante.svg" alt=""><strong>7 passanti</strong><span>Chiudono il turno</span></li>
+    <li class="black"><img src="img/assassino.svg" alt=""><strong>1 assassino</strong><span>Fa perdere la partita</span></li>
+  </ul>
+
   <details>
     <summary>Come si gioca</summary>
     <ol>

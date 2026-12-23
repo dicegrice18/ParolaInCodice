@@ -40,11 +40,39 @@ time { font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
 time.low { color: var(--gold); }
 
 /* Inizio */
-.home main { max-width: 40rem; margin: auto; padding: max(3rem, 12vh) 1.5rem 3rem; }
-.lead { margin: 1rem 0 2rem; font-size: 1.35rem; color: var(--soft); }
-.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
-.choice { display: grid; gap: .3rem; padding: 1.6rem 1.4rem; border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; }
-.choice strong { font-size: 1.8rem; line-height: 1.1; }
+.hero {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; overflow: hidden;
+  height: clamp(19rem, 50svh, 30rem); padding-top: calc(1.6rem + env(safe-area-inset-top)); border-bottom: 5px solid var(--paper);
+  background: linear-gradient(100deg, var(--red) 0 calc(50% - 2px), var(--paper) calc(50% - 2px) calc(50% + 2px), var(--blue) calc(50% + 2px));
+}
+.hero h1 { z-index: 1; display: flex; align-items: center; gap: .14em; font-size: min(12vw, 5.6rem); text-transform: uppercase; }
+.hero h1 span { padding: .1em .26em .14em; border: .05em solid var(--paper); border-radius: .14em; box-shadow: 0 .07em 0 #0007; }
+.hero h1 .red { background: #a52c1c; transform: rotate(-3deg); }
+.hero h1 .black { background: var(--black); font-size: .62em; }
+.hero h1 .blue { background: #1c4f94; transform: rotate(3deg); }
+.cast { position: relative; width: min(100%, 56rem); flex: 1; min-height: 0; margin-top: .6rem; }
+.cast img { position: absolute; bottom: 0; height: min(100%, 48vw); }
+.cast .left { left: 0; }
+.cast .right { right: 0; }
+.cast .killer { left: 50%; height: min(82%, 40vw); transform: translateX(-50%); }
+/* Schermi stretti: l'assassino spunta più in alto, tra i due capi */
+@media (max-width: 540px) { .cast .killer { bottom: min(21vw, 42%); height: min(62%, 36vw); } }
+.home main { max-width: 56rem; margin: auto; padding: 1.4rem 1.2rem calc(2.5rem + env(safe-area-inset-bottom)); }
+.lead { margin-bottom: 1.2rem; font-size: 1.45rem; font-weight: 600; text-align: center; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.choice { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.2rem .9rem .9rem; border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; line-height: 1.25; box-shadow: 0 4px 0 #b7a988; }
+.choice:active { transform: translateY(3px); box-shadow: 0 1px 0 #b7a988; }
+.choice img { width: 7rem; flex: none; }
+.choice strong { display: block; font-size: 1.8rem; line-height: 1.1; }
+.home h2 { margin: 2.4rem 0 1rem; }
+.who { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .8rem; margin: 0; padding: 0; list-style: none; }
+.who li { display: grid; margin: 0; padding: .6rem .8rem .8rem; border-radius: 8px; line-height: 1.2; }
+.who img { width: 100%; max-height: 8rem; margin-bottom: .5rem; object-fit: contain; }
+.who strong { font-size: 1.35rem; }
+.who .red { background: var(--red); }
+.who .blue { background: var(--blue); }
+.who .neutral { background: var(--paper-2); color: var(--ink); }
+.who .black { background: var(--black); box-shadow: inset 0 0 0 2px var(--paper); }
 details { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 summary { cursor: pointer; font-weight: 600; font-size: 1.3rem; padding: .4rem 0; }
 li { margin: .5rem 0; }
